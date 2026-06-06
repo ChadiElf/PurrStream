@@ -1,0 +1,124 @@
+<section class="ps-tm" aria-label="Témoignages clients">
+  <div class="ps-tm__inner page-width">
+
+    <div class="ps-tm__hd">
+      <p class="ps-tm__pretitle">Ils font confiance à PurrStream</p>
+      <div class="ps-tm__score">
+        <span class="ps-tm__score-stars" aria-hidden="true">★★★★★</span>
+        <span class="ps-tm__score-label"><strong>Excellent</strong> &mdash; 4,8&nbsp;/&nbsp;5</span>
+      </div>
+    </div>
+
+    <div class="ps-tm__slider">
+      <button class="ps-tm__arrow" id="psTestiPrev" aria-label="Précédents avis">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <div class="ps-tm__viewport" aria-live="polite">
+        <div class="ps-tm__track" id="psTestiTrack">
+
+          <div class="ps-tm__card">
+            <div class="ps-tm__stars">
+              <span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span>
+            </div>
+            <p class="ps-tm__title">Indispensable pour mon chat !</p>
+            <p class="ps-tm__text">&ldquo;Franchement j&rsquo;étais sceptique. Mais Kenzo a commencé à boire 3&times; plus depuis qu&rsquo;on l&rsquo;a. C&rsquo;est bluffant, ça vaut largement le prix.&rdquo;</p>
+            <span class="ps-tm__name">Chadi EL Fai</span>
+          </div>
+
+          <div class="ps-tm__card">
+            <div class="ps-tm__stars">
+              <span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-te">★</span>
+            </div>
+            <p class="ps-tm__title">Ma chatte l&rsquo;adore !</p>
+            <p class="ps-tm__text">&ldquo;Ma petite Noisette tournait en rond autour dès l&rsquo;ouverture. Elle boit 10&times; par jour maintenant. Juste un bémol sur l&rsquo;autonomie batterie.&rdquo;</p>
+            <span class="ps-tm__name">Isabelle Tonalier</span>
+          </div>
+
+          <div class="ps-tm__card">
+            <div class="ps-tm__stars">
+              <span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-te">★</span>
+            </div>
+            <p class="ps-tm__title">Convaincu dès le premier jour</p>
+            <p class="ps-tm__text">&ldquo;Mon chat refusait de boire au bol. Avec la fontaine il s&rsquo;est mis à boire dès le lendemain. Super esthétique et vraiment fonctionnel.&rdquo;</p>
+            <span class="ps-tm__name">Mouad Rami</span>
+          </div>
+
+          <div class="ps-tm__card">
+            <div class="ps-tm__stars">
+              <span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span>
+            </div>
+            <p class="ps-tm__title">La meilleure du marché</p>
+            <p class="ps-tm__text">&ldquo;J&rsquo;en ai testé plusieurs. Celle-là est clairement au-dessus. Le filtre fonctionne vraiment, l&rsquo;eau reste propre toute la semaine.&rdquo;</p>
+            <span class="ps-tm__name">Camille L.</span>
+          </div>
+
+          <div class="ps-tm__card">
+            <div class="ps-tm__stars">
+              <span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-te">★</span><span class="ps-te">★</span>
+            </div>
+            <p class="ps-tm__title">Bien, montage un peu délicat</p>
+            <p class="ps-tm__text">&ldquo;J&rsquo;ai eu du mal au montage. Une fois en route ça fonctionne bien et mon chat l&rsquo;utilise tous les jours. Service client réactif.&rdquo;</p>
+            <span class="ps-tm__name">Lucas M.</span>
+          </div>
+
+          <div class="ps-tm__card">
+            <div class="ps-tm__stars">
+              <span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-tg">★</span><span class="ps-th">★</span>
+            </div>
+            <p class="ps-tm__title">Mon vieux chat boit enfin !</p>
+            <p class="ps-tm__text">&ldquo;Mon chat de 12 ans avait du mal à boire. Depuis la fontaine on voit une vraie différence. Le débit réglable est un vrai plus. Livraison rapide.&rdquo;</p>
+            <span class="ps-tm__name">Inès P.</span>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="ps-tm__arrow" id="psTestiNext" aria-label="Avis suivants">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="ps-tm__dots" id="psTestiDots"></div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  var track = document.getElementById('psTestiTrack');
+  var dots  = document.getElementById('psTestiDots');
+  if (!track) return;
+  var cards = Array.from(track.children);
+  var cur = 0, pp = 3;
+
+  function calcPP() { pp = window.innerWidth >= 990 ? 3 : window.innerWidth >= 600 ? 2 : 1; }
+  function pages()  { return Math.ceil(cards.length / pp); }
+
+  function show() {
+    var p = pages(), off = cur * pp;
+    cards.forEach(function (c, i) { c.style.display = (i >= off && i < off + pp) ? '' : 'none'; });
+    dots.innerHTML = '';
+    for (var i = 0; i < p; i++) {
+      var b = document.createElement('button');
+      b.className = 'ps-tm__dot' + (i === cur ? ' ps-tm__dot--a' : '');
+      b.setAttribute('aria-label', 'Groupe ' + (i + 1));
+      (function (idx) { b.onclick = function () { cur = idx; show(); }; })(i);
+      dots.appendChild(b);
+    }
+  }
+
+  document.getElementById('psTestiPrev').onclick = function () { cur = (cur - 1 + pages()) % pages(); show(); };
+  document.getElementById('psTestiNext').onclick = function () { cur = (cur + 1) % pages(); show(); };
+  window.addEventListener('resize', function () { calcPP(); if (cur >= pages()) cur = pages() - 1; show(); });
+  calcPP(); show();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Témoignages manuel",
+  "settings": [],
+  "presets": [{ "name": "Témoignages manuel" }]
+}
+{% endschema %}

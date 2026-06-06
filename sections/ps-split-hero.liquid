@@ -1,0 +1,91 @@
+{%- assign ps_sp = nil -%}
+{%- for p in collections.all.products -%}
+  {%- assign pt = p.title | downcase -%}
+  {%- if pt contains '2.2' or pt contains 'rechargeable' -%}{%- assign ps_sp = p -%}{%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<section class="ps-split" aria-label="L'univers du chat">
+  <div class="ps-split__inner page-width">
+
+    <div class="ps-split__media">
+      {%- if ps_sp and ps_sp.featured_image -%}
+      <img
+        src="{{ ps_sp.featured_image | image_url: width: 900 }}"
+        alt="Fontaine PurrStream avec chat"
+        class="ps-split__img"
+        loading="lazy"
+      >
+      {%- else -%}
+      <div class="ps-split__img-ph"></div>
+      {%- endif -%}
+    </div>
+
+    <div class="ps-split__content">
+      <p class="ps-split__pretitle">L&rsquo;UNIVERS DU CHAT</p>
+      <h2 class="ps-split__title">Une hydratation saine,&nbsp;chaque&nbsp;jour.</h2>
+      <p class="ps-split__text">Les chats sont des animaux du désert. Instinctivement, ils préfèrent l&rsquo;eau en mouvement — une eau fraîche et vivante, comme dans la nature. Nos fontaines reproduisent ce flux naturel pour encourager votre chat à boire plus, et mieux.</p>
+      <ul class="ps-split__list">
+        <li>Eau filtrée et oxygénée en permanence</li>
+        <li>Pompe ultra-silencieuse &lt; 30 dB</li>
+        <li>Design validé avec des vétérinaires</li>
+      </ul>
+      <a href="/collections/all" class="ps-split__cta">Découvrir nos fontaines</a>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  if (!window.IntersectionObserver) return;
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('ps-visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  function rv(sel, cls, delay) {
+    document.querySelectorAll(sel).forEach(function (el, i) {
+      el.classList.add('ps-rv', cls || 'ps-rv-up');
+      if (delay) el.style.transitionDelay = (i * delay) + 'ms';
+      io.observe(el);
+    });
+  }
+
+  /* Témoignages */
+  rv('.ps-tm__hd', 'ps-rv-up');
+  rv('.ps-tm__slider', 'ps-rv-up');
+
+  /* Hero produit */
+  rv('.ps-hp__media-col', 'ps-rv-left');
+  rv('.ps-hp__content', 'ps-rv-right');
+
+  /* Articles conseils */
+  rv('.ps-ac__hd', 'ps-rv-up');
+  rv('.ps-ac__card', 'ps-rv-up', 120);
+
+  /* Pourquoi PurrStream */
+  rv('[class*="header_pourquoi"]', 'ps-rv-up');
+  rv('[class*="group_filtree"],[class*="group_inox"],[class*="group_sansfil"],[class*="group_silencieuse"]', 'ps-rv-up', 100);
+
+  /* Split */
+  rv('.ps-split__media', 'ps-rv-left');
+  rv('.ps-split__content', 'ps-rv-right');
+
+  /* Barre réassurance */
+  rv('[class*="group_livraison"],[class*="group_retour"],[class*="group_paiement"]', 'ps-rv-up', 80);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Section split image/texte",
+  "settings": [],
+  "presets": [{ "name": "Section split" }]
+}
+{% endschema %}

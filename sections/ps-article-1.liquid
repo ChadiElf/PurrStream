@@ -1,0 +1,99 @@
+﻿<head>
+  <title>Pourquoi votre chat ne boit-il pas assez ? | Blog PurrStream</title>
+  <meta name="description" content="Découvrez pourquoi les chats boivent naturellement peu, les risques de la déshydratation et comment une fontaine à eau peut transformer la santé de votre félin.">
+</head>
+
+{%- assign ps_a1_prod = blank -%}
+{%- for p in collections.all.products -%}
+  {%- assign pt = p.title | downcase -%}
+  {%- if pt contains 'rechargeable' or pt contains '2.2' -%}{%- assign ps_a1_prod = p -%}{%- endif -%}
+{%- endfor -%}
+
+<article class="ps-post" itemscope itemtype="https://schema.org/Article">
+
+  <header class="ps-post__hero">
+    <img
+      src="{{ 'blog-peu-eau.png' | asset_url }}"
+      alt="Chat qui ne boit pas assez d'eau"
+      class="ps-post__hero-img"
+      loading="eager"
+      itemprop="image"
+    >
+    <div class="ps-post__hero-overlay">
+      <div class="ps-post__hero-inner page-width">
+        <span class="ps-post__cat">Santé féline</span>
+        <h1 class="ps-post__title" itemprop="headline">Pourquoi votre chat ne boit-il pas assez&nbsp;?</h1>
+        <p class="ps-post__meta">Par l&rsquo;équipe PurrStream &middot; 5 min de lecture</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="ps-post__body page-width" itemprop="articleBody">
+
+    <p class="ps-post__intro">Vous avez peut-être remarqué que votre chat passe des heures entières sans s&rsquo;approcher de son bol d&rsquo;eau. Ce n&rsquo;est pas de la paresse — c&rsquo;est de la biologie. Comprendre pourquoi votre chat boit peu est la première étape pour protéger sa santé à long terme.</p>
+
+    <h2>Un héritage du désert</h2>
+    <p>Le chat domestique descend du <em>Felis silvestris lybica</em>, un petit félin des régions semi-arides d&rsquo;Afrique du Nord et du Moyen-Orient. Dans cet environnement, l&rsquo;eau potable était rare et souvent contaminée. Pour survivre, le chat a développé une biologie exceptionnelle&nbsp;: ses reins concentrent l&rsquo;urine de façon très efficace, lui permettant de recycler l&rsquo;eau corporelle et de se passer de boire pendant plusieurs heures — voire journées entières.</p>
+    <p>Résultat&nbsp;: le chat moderne a conservé ce mécanisme ancestral, même s&rsquo;il vit aujourd&rsquo;hui dans un appartement parisien et mange des croquettes ultra-sèches. Son instinct lui dit de moins boire. Mais ses besoins réels, eux, ont changé.</p>
+
+    <h2>Les conséquences silencieuses de la déshydratation</h2>
+    <p>Un chat adulte a besoin d&rsquo;environ 40 à 60 ml d&rsquo;eau par kilogramme de poids corporel par jour. Un chat de 4 kg devrait donc boire entre 160 et 240 ml quotidiennement. En pratique, la majorité des chats nourris aux croquettes n&rsquo;atteignent pas ce seuil.</p>
+    <p>Or, une hydratation insuffisante a des conséquences sérieuses&nbsp;:</p>
+    <ul>
+      <li><strong>Maladies rénales chroniques</strong>&nbsp;: première cause de mortalité chez les chats de plus de 7 ans</li>
+      <li><strong>Calculs urinaires</strong>&nbsp;: douloureux et potentiellement mortels chez le mâle</li>
+      <li><strong>Infections urinaires récurrentes</strong>&nbsp;: liées à une urine trop concentrée</li>
+      <li><strong>Constipation</strong>&nbsp;: souvent sous-estimée chez le chat d&rsquo;intérieur</li>
+    </ul>
+    <p>Ces pathologies se développent lentement, sans symptômes visibles pendant des années. Quand elles se déclarent, les dégâts sont souvent irréversibles.</p>
+
+    <h2>Pourquoi votre chat ignore son bol</h2>
+    <p>L&rsquo;instinct du chat le pousse à éviter l&rsquo;eau stagnante. Dans la nature, l&rsquo;eau immobile est souvent source de bactéries, de parasites et de maladies. L&rsquo;eau en mouvement, au contraire, est fraîche, oxygénée et sans danger.</p>
+    <p>C&rsquo;est pourquoi de nombreux chats préfèrent lécher le robinet qui goutte, ou boire dans un verre laissé sur la table — l&rsquo;eau y semble plus « vivante ». Un bol statique, tiède, et potentiellement near des croquettes ou de la litière&nbsp;? Peu appétissant pour un félin sensible.</p>
+
+    <h2>Les signes d&rsquo;une déshydratation légère</h2>
+    <p>Votre chat ne vous dira pas qu&rsquo;il a soif. Mais quelques indices permettent de détecter une hydratation insuffisante&nbsp;:</p>
+    <ul>
+      <li>Peau qui reste soulevée après un pincement (test du pli cutané)</li>
+      <li>Urine foncée ou très odorante</li>
+      <li>Constipation ou selles dures</li>
+      <li>Léthargie inhabituelle</li>
+      <li>Yeux légèrement enfoncés ou secs</li>
+    </ul>
+    <p>Si vous observez plusieurs de ces signes, consultez votre vétérinaire. Et envisagez sérieusement de changer la façon dont votre chat accède à l&rsquo;eau.</p>
+
+    <h2>La solution&nbsp;: reproduire l&rsquo;eau courante</h2>
+    <p>Des études vétérinaires ont montré que les chats ayant accès à une fontaine à eau courante boivent en moyenne <strong>2 à 3 fois plus</strong> qu&rsquo;avec un bol statique. Le mouvement de l&rsquo;eau reproduit ce que leur instinct recherche&nbsp;: une source fraîche, propre et vivante.</p>
+    <p>Ajoutez à cela un filtre au charbon actif qui retire le chlore et les impuretés du robinet, et vous obtenez une eau que même les chats les plus exigeants apprécient.</p>
+
+    {%- if ps_a1_prod -%}
+    <div class="ps-post__prod-card">
+      {%- if ps_a1_prod.featured_image -%}
+      <img src="{{ ps_a1_prod.featured_image | image_url: width: 300 }}" alt="{{ ps_a1_prod.title }}" class="ps-post__prod-img" loading="lazy">
+      {%- endif -%}
+      <div class="ps-post__prod-info">
+        <p class="ps-post__prod-label">Notre recommandation</p>
+        <h3 class="ps-post__prod-name">{{ ps_a1_prod.title }}</h3>
+        <p class="ps-post__prod-price">{{ ps_a1_prod.price | money }}</p>
+        <a href="{{ ps_a1_prod.url }}" class="ps-post__prod-btn">Voir le produit</a>
+      </div>
+    </div>
+    {%- endif -%}
+
+  </div>
+
+  <div class="ps-post__cta page-width">
+    <h2>Offrez une meilleure hydratation à votre chat dès aujourd&rsquo;hui</h2>
+    <p>Les fontaines PurrStream — silencieuses, filtrées, sans fil — encouragent votre chat à boire plus, naturellement.</p>
+    <a href="/collections/all" class="ps-post__cta-btn">Découvrir les fontaines PurrStream</a>
+  </div>
+
+</article>
+
+{% schema %}
+{
+  "name": "Article 1 — Chat eau",
+  "settings": [],
+  "presets": [{ "name": "Article 1" }]
+}
+{% endschema %}

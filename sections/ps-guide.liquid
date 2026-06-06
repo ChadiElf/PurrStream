@@ -1,0 +1,155 @@
+{%- assign ps_gp1 = blank -%}{%- assign ps_gp2 = blank -%}{%- assign ps_gp3 = blank -%}
+{%- for p in collections.all.products -%}
+  {%- assign pt = p.title | downcase -%}
+  {%- unless ps_gp1 -%}{%- if pt contains '2.2' or pt contains 'rechargeable' -%}{%- assign ps_gp1 = p -%}{%- endif -%}{%- endunless -%}
+  {%- unless ps_gp2 -%}{%- if pt contains 'inox' or pt contains '3l' -%}{%- assign ps_gp2 = p -%}{%- endif -%}{%- endunless -%}
+  {%- unless ps_gp3 -%}{%- if pt contains 'filtre' -%}{%- assign ps_gp3 = p -%}{%- endif -%}{%- endunless -%}
+{%- endfor -%}
+
+<div class="ps-guide-hero">
+  <div class="ps-guide-hero__inner page-width">
+    <span class="ps-guide-hero__tag">Guide complet</span>
+    <h1 class="ps-guide-hero__title">Fontaine à eau pour chat&nbsp;: le guide complet</h1>
+    <p class="ps-guide-hero__sub">Tout ce que vous devez savoir pour choisir, utiliser et entretenir la fontaine idéale pour votre félin.</p>
+    <p class="ps-guide-hero__meta">Mis à jour en {{ 'now' | date: '%B %Y' }} &middot; Lecture : 8 min</p>
+  </div>
+</div>
+
+<div class="ps-guide page-width">
+
+  <nav class="ps-guide__toc" aria-label="Table des matières">
+    <p class="ps-guide__toc-title">Table des matières</p>
+    <ol>
+      <li><a href="#section-1">Pourquoi votre chat a besoin d&rsquo;une fontaine</a></li>
+      <li><a href="#section-2">Les avantages de l&rsquo;eau courante pour les chats</a></li>
+      <li><a href="#section-3">Comment choisir sa fontaine</a></li>
+      <li><a href="#section-4">FAQ — Questions fréquentes</a></li>
+      <li><a href="#section-5">Conclusion</a></li>
+    </ol>
+  </nav>
+
+  <div class="ps-guide__section" id="section-1">
+    <h2>1. Pourquoi votre chat a besoin d&rsquo;une fontaine</h2>
+    <p>Le chat est un animal originaire des régions arides d&rsquo;Afrique du Nord. Pendant des millénaires, il a développé une biologie adaptée à la sécheresse&nbsp;: ses reins concentrent l&rsquo;urine de façon très efficace, lui permettant de survivre avec peu d&rsquo;eau. Mais aujourd&rsquo;hui, nourri principalement de croquettes sèches, ce mécanisme ancestral devient un problème.</p>
+    <p>En effet, une alimentation à base de croquettes apporte à peine 10 % de l&rsquo;eau nécessaire à votre chat. Le reste doit venir de l&rsquo;abreuvement. Or, instinctivement, le chat se méfie de l&rsquo;eau stagnante — dans la nature, elle est souvent source de maladies. Il préférera toujours une source d&rsquo;eau en mouvement, fraîche et bien oxygénée.</p>
+    <p>Les conséquences d&rsquo;une hydratation insuffisante sont sérieuses&nbsp;: problèmes rénaux chroniques, calculs urinaires, insuffisance rénale à long terme. Ces pathologies sont parmi les premières causes de mortalité chez le chat après 7 ans. Une fontaine n&rsquo;est donc pas un gadget — c&rsquo;est un vrai investissement santé.</p>
+
+    {%- if ps_gp1 and ps_gp1.featured_image -%}
+    <div class="ps-guide__img-block">
+      <img src="{{ ps_gp1.featured_image | image_url: width: 800 }}" alt="Fontaine à eau PurrStream rechargeable 2.2L" loading="lazy">
+      <p class="ps-guide__img-caption">La fontaine PurrStream Sans Fil — Rechargeable 2.2L, idéale pour les chats qui boivent peu.</p>
+    </div>
+    {%- endif -%}
+  </div>
+
+  <div class="ps-guide__section" id="section-2">
+    <h2>2. Les avantages de l&rsquo;eau courante pour les chats</h2>
+    <p>L&rsquo;eau en mouvement présente plusieurs avantages fondamentaux par rapport à l&rsquo;eau dans un bol statique&nbsp;:</p>
+    <ul>
+      <li><strong>Meilleure hydratation</strong>&nbsp;: les études vétérinaires montrent que les chats ayant accès à une fontaine boivent en moyenne 2 à 3 fois plus qu&rsquo;avec un bol.</li>
+      <li><strong>Eau plus fraîche et mieux oxygénée</strong>&nbsp;: le mouvement constant aère l&rsquo;eau et évite le développement de bactéries anaérobies.</li>
+      <li><strong>Filtration continue</strong>&nbsp;: une bonne fontaine inclut un filtre au charbon actif qui retire les impuretés, le calcaire et les mauvaises odeurs.</li>
+      <li><strong>Moins de stress</strong>&nbsp;: certains chats anxieux sont rassurés par le bruit léger et régulier de l&rsquo;eau qui coule.</li>
+      <li><strong>Praticité</strong>&nbsp;: un réservoir de 2 à 3 litres permet de partir en week-end sans s&rsquo;inquiéter de laisser votre chat sans eau.</li>
+    </ul>
+    <p>À noter&nbsp;: certains chats mettent quelques jours à adopter leur fontaine. Si c&rsquo;est le cas, placez-la près de l&rsquo;endroit où ils boivent habituellement et laissez-les s&rsquo;y habituer progressivement.</p>
+  </div>
+
+  <div class="ps-guide__section" id="section-3">
+    <h2>3. Comment choisir sa fontaine</h2>
+
+    <h3 style="font-size:1.1rem;font-weight:700;color:#1B3A5C;margin:24px 0 12px;">Acier inoxydable vs plastique</h3>
+    <p>Le choix du matériau est crucial pour la santé de votre chat. Les fontaines en <strong>plastique</strong> sont souvent moins chères, mais elles peuvent contenir des résidus de BPA, se rayer avec le temps (ce qui favorise les bactéries) et dégager un léger goût que les chats sensibles détectent facilement.</p>
+    <p>L&rsquo;<strong>acier inoxydable 304</strong> est la référence. Sans BPA, sans porosité, facile à nettoyer et durable dans le temps. Les chats l&rsquo;adoptent plus facilement car l&rsquo;eau garde un goût neutre. C&rsquo;est le choix des vétérinaires et des propriétaires exigeants.</p>
+
+    {%- if ps_gp2 and ps_gp2.featured_image -%}
+    <div class="ps-guide__img-block">
+      <img src="{{ ps_gp2.featured_image | image_url: width: 800 }}" alt="Fontaine PurrStream Acier Inoxydable 3L" loading="lazy">
+      <p class="ps-guide__img-caption">La fontaine PurrStream Acier Inoxydable 3L — parfaite pour les foyers multi-chats.</p>
+    </div>
+    {%- endif -%}
+
+    <h3 style="font-size:1.1rem;font-weight:700;color:#1B3A5C;margin:24px 0 12px;">Quelle capacité choisir ?</h3>
+    <p>La capacité dépend du nombre de chats et de votre rythme de vie&nbsp;:</p>
+    <ul>
+      <li><strong>1 chat</strong> &rarr; 1.5 à 2.5 L suffisent (idéal&nbsp;: notre fontaine 2.2 L sans fil)</li>
+      <li><strong>2 chats ou plus</strong> &rarr; optez pour 3 L ou plus (notre modèle inox 3 L est parfait)</li>
+      <li><strong>Absences fréquentes</strong> &rarr; choisissez la plus grande capacité possible</li>
+    </ul>
+
+    <h3 style="font-size:1.1rem;font-weight:700;color:#1B3A5C;margin:24px 0 12px;">La filtration : un critère essentiel</h3>
+    <p>Toutes les fontaines ne filtrent pas de la même façon. Privilégiez une filtration en plusieurs étapes&nbsp;:</p>
+    <ul>
+      <li>Mousse mécanique (retient les poils et débris)</li>
+      <li>Charbon actif (absorbe les odeurs et les impuretés chimiques)</li>
+      <li>Résine échangeuse d&rsquo;ions (adoucit l&rsquo;eau dure)</li>
+    </ul>
+    <p>Les filtres PurrStream combinent ces trois technologies. Remplacez-les toutes les 4 à 6 semaines selon la dureté de votre eau.</p>
+
+    {%- if ps_gp3 and ps_gp3.featured_image -%}
+    <div class="ps-guide__img-block">
+      <img src="{{ ps_gp3.featured_image | image_url: width: 800 }}" alt="Filtres de remplacement PurrStream" loading="lazy">
+      <p class="ps-guide__img-caption">Les filtres de remplacement PurrStream — triple filtration pour une eau toujours pure.</p>
+    </div>
+    {%- endif -%}
+
+    <h3 style="font-size:1.1rem;font-weight:700;color:#1B3A5C;margin:24px 0 12px;">Sans fil ou avec fil ?</h3>
+    <p>Une fontaine sans fil offre une liberté totale de placement. Plus besoin de la coller à une prise — vous pouvez la placer dans la pièce préférée de votre chat, loin des passages et du stress. La batterie longue durée des modèles PurrStream garantit plusieurs semaines d&rsquo;autonomie selon l&rsquo;utilisation.</p>
+  </div>
+
+  <div class="ps-guide__section" id="section-4">
+    <h2>4. FAQ — Questions fréquentes</h2>
+
+    <div class="ps-guide__faq-item">
+      <p class="ps-guide__faq-q">Mon chat n&rsquo;approche pas la fontaine. Que faire ?</p>
+      <p class="ps-guide__faq-a">C&rsquo;est normal les premiers jours. Placez la fontaine à l&rsquo;endroit habituel de son bol, ne forcez pas et laissez-le explorer à son rythme. Vous pouvez déposer quelques friandises à côté pour l&rsquo;encourager. La plupart des chats adoptent leur fontaine en 2 à 5 jours.</p>
+    </div>
+
+    <div class="ps-guide__faq-item">
+      <p class="ps-guide__faq-q">À quelle fréquence faut-il nettoyer la fontaine ?</p>
+      <p class="ps-guide__faq-a">Rincez le réservoir et la pompe une fois par semaine. Un nettoyage complet avec du vinaigre blanc dilué est recommandé toutes les 2 semaines. Les filtres PurrStream se remplacent toutes les 4 à 6 semaines selon la qualité de votre eau du robinet.</p>
+    </div>
+
+    <div class="ps-guide__faq-item">
+      <p class="ps-guide__faq-q">L&rsquo;eau doit-elle être du robinet ou minérale ?</p>
+      <p class="ps-guide__faq-a">L&rsquo;eau du robinet est parfaitement adaptée — le filtre au charbon actif PurrStream corrige le goût de chlore et les impuretés. Évitez l&rsquo;eau en bouteille très minéralisée (riche en sodium), qui peut surcharger les reins de votre chat.</p>
+    </div>
+
+    <div class="ps-guide__faq-item">
+      <p class="ps-guide__faq-q">La fontaine est-elle bruyante ? Mon chat risque d&rsquo;avoir peur ?</p>
+      <p class="ps-guide__faq-a">Les fontaines PurrStream fonctionnent à moins de 30 dB — soit le niveau sonore d&rsquo;un murmure. Elles sont inaudibles la nuit. Les chats sensibles aux bruits s&rsquo;y habituent très rapidement car le son est doux et régulier.</p>
+    </div>
+
+    <div class="ps-guide__faq-item">
+      <p class="ps-guide__faq-q">Combien de temps dure la batterie ?</p>
+      <p class="ps-guide__faq-a">La fontaine sans fil PurrStream 2.2 L offre plusieurs semaines d&rsquo;autonomie en usage normal (quelques heures de fonctionnement par jour). Une recharge via USB-C en quelques heures suffit pour repartir pour une longue période.</p>
+    </div>
+
+    <div class="ps-guide__faq-item">
+      <p class="ps-guide__faq-q">Peut-on utiliser la fontaine pour plusieurs chats ?</p>
+      <p class="ps-guide__faq-a">Oui. Pour 2 chats, la fontaine 2.2 L convient parfaitement. Pour 3 chats ou plus, nous recommandons la fontaine inox 3 L, dont le débit et la capacité sont mieux adaptés à une consommation collective.</p>
+    </div>
+
+  </div>
+
+  <div class="ps-guide__section" id="section-5">
+    <h2>5. Conclusion</h2>
+    <p>La fontaine à eau est l&rsquo;un des meilleurs investissements que vous puissiez faire pour la santé de votre chat. En reproduisant l&rsquo;eau courante naturelle, elle encourage une hydratation régulière qui protège les reins, prévient les calculs urinaires et améliore la qualité de vie globale de votre félin.</p>
+    <p>Chez PurrStream, nous avons conçu nos fontaines avec une obsession&nbsp;: la santé de votre chat d&rsquo;abord. Acier inoxydable 304, filtration triple, pompe silencieuse, batterie longue durée — chaque détail compte.</p>
+  </div>
+
+  <div class="ps-guide__cta-box">
+    <h2>Prêt(e) à offrir mieux à votre chat&nbsp;?</h2>
+    <p>Découvrez nos fontaines et choisissez celle qui correspond à votre chat et votre mode de vie.</p>
+    <a href="/collections/all" class="ps-guide__cta-link">Voir nos fontaines PurrStream</a>
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Guide article",
+  "settings": [],
+  "presets": [{ "name": "Guide article" }]
+}
+{% endschema %}

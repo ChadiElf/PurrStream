@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "guide_main": {
+      "type": "ps-guide",
+      "settings": {}
+    }
+  },
+  "order": ["guide_main"]
+}

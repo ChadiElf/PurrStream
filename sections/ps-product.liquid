@@ -1,0 +1,572 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign pt = product.title | downcase
+  assign product_badge = 'BESTSELLER'
+  if pt contains 'inox' and pt contains '3'
+    assign product_badge = 'NOUVEAU'
+  elsif pt contains 'filtre'
+    assign product_badge = 'INDISPENSABLE'
+  endif
+-%}
+
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+<!-- ═══════════════ PRODUCT GRID ═══════════════ -->
+<div class="ps-pd page-width" data-product-id="{{ product.id }}">
+
+  <!-- GALLERY -->
+  <div class="ps-pd__gallery" id="psPdGallery">
+    <!-- Vertical thumbnails (left strip) -->
+    <div class="ps-pd__thumbs" id="psPdThumbs">
+      {%- for image in product.images -%}
+      <button
+        class="ps-pd__thumb{% if forloop.first %} ps-pd__thumb--active{% endif %}"
+        data-idx="{{ forloop.index0 }}"
+        data-src="{{ image | image_url: width: 1200 }}"
+        aria-label="Vue {{ forloop.index }}"
+      >
+        <img
+          src="{{ image | image_url: width: 160 }}"
+          alt="{{ image.alt | default: product.title | escape }}"
+          loading="{% if forloop.first %}eager{% else %}lazy{% endif %}"
+        >
+      </button>
+      {%- endfor -%}
+    </div>
+
+    <!-- Main image -->
+    <div class="ps-pd__main-wrap" id="psPdMainWrap">
+      {%- if product.featured_image -%}
+      <img
+        src="{{ product.featured_image | image_url: width: 1200 }}"
+        alt="{{ product.title | escape }}"
+        class="ps-pd__main-img"
+        id="psPdMainImg"
+        loading="eager"
+      >
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- PRODUCT INFO (right) -->
+  <div class="ps-pd__info" id="psPdInfo">
+
+    <span class="ps-pd__badge">{{ product_badge }}</span>
+
+    <h1 class="ps-pd__title">{{ product.title }}</h1>
+
+    <div class="ps-pd__stars" aria-label="Note 4,8 sur 5">
+      <span class="ps-pd__stars-icons" aria-hidden="true">★★★★★</span>
+      <span class="ps-pd__stars-label">4,8 &middot; 247 avis vérifiés</span>
+    </div>
+
+    <div class="ps-pd__price-wrap" id="psPdPrice">
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        {%- assign pct = current_variant.compare_at_price | minus: current_variant.price | times: 100 | divided_by: current_variant.compare_at_price -%}
+        <span class="ps-pd__price-compare">{{ current_variant.compare_at_price | money }}</span>
+        <span class="ps-pd__price-current ps-pd__price-current--sale">{{ current_variant.price | money }}</span>
+        <span class="ps-pd__promo-badge">-{{ pct }}%</span>
+      {%- else -%}
+        <span class="ps-pd__price-current">{{ current_variant.price | money }}</span>
+      {%- endif -%}
+    </div>
+
+    <!-- Variant picker -->
+    {%- unless product.has_only_default_variant -%}
+    <div class="ps-pd__options" id="psPdOptions">
+      {%- for option in product.options_with_values -%}
+      <div class="ps-pd__option-group">
+        <p class="ps-pd__option-label">
+          {{ option.name }}&nbsp;: <strong id="psPdOptVal{{ forloop.index0 }}">{{ option.selected_value }}</strong>
+        </p>
+        <div class="ps-pd__option-btns">
+          {%- for value in option.values -%}
+          <button
+            type="button"
+            class="ps-pd__opt-btn{% if value == option.selected_value %} ps-pd__opt-btn--active{% endif %}"
+            data-opt-index="{{ forloop.parentloop.index0 }}"
+            data-value="{{ value | escape }}"
+          >{{ value }}</button>
+          {%- endfor -%}
+        </div>
+      </div>
+      {%- endfor -%}
+    </div>
+    {%- endunless -%}
+
+    <!-- Product form -->
+    {%- form 'product', product, id: 'psPdForm', class: 'ps-pd__form' -%}
+      <input type="hidden" name="id" value="{{ current_variant.id }}" id="psPdVariantId">
+
+      <div class="ps-pd__qty-row">
+        <label class="ps-pd__qty-label" for="psPdQtyInput">Quantité</label>
+        <div class="ps-pd__qty-ctrl">
+          <button type="button" class="ps-pd__qty-btn" id="psPdQtyMinus" aria-label="Diminuer">−</button>
+          <input
+            type="number"
+            name="quantity"
+            id="psPdQtyInput"
+            class="ps-pd__qty-input"
+            value="1"
+            min="1"
+            max="99"
+            readonly
+          >
+          <button type="button" class="ps-pd__qty-btn" id="psPdQtyPlus" aria-label="Augmenter">+</button>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        name="add"
+        id="psPdAtcBtn"
+        class="ps-pd__atc-btn{% unless current_variant.available %} ps-pd__atc-btn--sold-out{% endunless %}"
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        <span id="psPdAtcLabel">
+          {%- if current_variant.available -%}Ajouter au panier{%- else -%}Rupture de stock{%- endif -%}
+        </span>
+        <span class="ps-pd__atc-check" id="psPdAtcCheck" aria-hidden="true">✓</span>
+      </button>
+
+      <div class="ps-pd__buynow-wrap">
+        {{- form | payment_button -}}
+      </div>
+    {%- endform -%}
+
+    <!-- Trust badges -->
+    <div class="ps-pd__trust">
+      <div class="ps-pd__trust-item">
+        <span class="ps-pd__trust-icon" aria-hidden="true">🔒</span>
+        <span>Paiement sécurisé</span>
+      </div>
+      <div class="ps-pd__trust-item">
+        <span class="ps-pd__trust-icon" aria-hidden="true">🚚</span>
+        <span>Livraison 5–7j</span>
+      </div>
+      <div class="ps-pd__trust-item">
+        <span class="ps-pd__trust-icon" aria-hidden="true">🔄</span>
+        <span>30j remboursé</span>
+      </div>
+    </div>
+
+    <!-- Accordion -->
+    <div class="ps-pd__accordion">
+
+      <details class="ps-pd__acc-item" open>
+        <summary class="ps-pd__acc-summary">
+          <span>Description</span>
+          <svg class="ps-pd__acc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="ps-pd__acc-body rte">{{ product.description }}</div>
+      </details>
+
+      <details class="ps-pd__acc-item">
+        <summary class="ps-pd__acc-summary">
+          <span>Caractéristiques techniques</span>
+          <svg class="ps-pd__acc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="ps-pd__acc-body">
+          <ul class="ps-pd__specs">
+            <li><strong>Matériau</strong>&nbsp;— Acier inoxydable 304, sans BPA</li>
+            <li><strong>Capacité</strong>&nbsp;— 2,2 L ou 3 L selon modèle</li>
+            <li><strong>Filtration</strong>&nbsp;— Triple&nbsp;: mousse + charbon actif + résine</li>
+            <li><strong>Batterie</strong>&nbsp;— Jusqu&rsquo;à 30 jours d&rsquo;autonomie</li>
+            <li><strong>Niveau sonore</strong>&nbsp;— &lt;&nbsp;30&nbsp;dB</li>
+            <li><strong>Recharge</strong>&nbsp;— USB-C (câble inclus)</li>
+            <li><strong>Dimensions</strong>&nbsp;— 19&nbsp;&times;&nbsp;19&nbsp;&times;&nbsp;16&nbsp;cm</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="ps-pd__acc-item">
+        <summary class="ps-pd__acc-summary">
+          <span>Livraison &amp; Retours</span>
+          <svg class="ps-pd__acc-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="ps-pd__acc-body">
+          <ul class="ps-pd__specs">
+            <li><strong>Livraison standard</strong>&nbsp;— 5 à 7 jours ouvrés</li>
+            <li><strong>Gratuite</strong>&nbsp;— Dès 50&euro; d&rsquo;achat</li>
+            <li><strong>Retours</strong>&nbsp;— 30 jours, sans justificatif</li>
+            <li><strong>Remboursement</strong>&nbsp;— Sous 5 à 10 jours ouvrés</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</div>
+
+<!-- Variant & image data for JS -->
+<script type="application/json" id="psPdVariantData">
+  [{% for variant in product.variants %}{"id":{{ variant.id }},"title":{{ variant.title | json }},"price":{{ variant.price }},"compare_at_price":{{ variant.compare_at_price | default: 0 }},"available":{{ variant.available }},"options":[{% for opt in variant.options %}{{ opt | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],"image":{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1200 | json }}{% else %}null{% endif %},"image_id":{% if variant.featured_image %}{{ variant.featured_image.id }}{% else %}null{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+</script>
+
+<script type="application/json" id="psPdImageData">
+  [{% for img in product.images %}{"id":{{ img.id }},"src":{{ img | image_url: width: 1200 | json }},"thumb":{{ img | image_url: width: 160 | json }},"alt":{{ img.alt | default: product.title | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+</script>
+
+<!-- ═══════════════ STORYTELLING ═══════════════ -->
+{%- liquid
+  assign st1_img_src = nil
+  if section.settings.st1_image != blank
+    assign st1_img_src = section.settings.st1_image | image_url: width: 800
+  elsif product.images[0]
+    assign st1_img_src = product.images[0] | image_url: width: 800
+  endif
+
+  assign st2_img_src = nil
+  if section.settings.st2_image != blank
+    assign st2_img_src = section.settings.st2_image | image_url: width: 800
+  elsif product.images[1]
+    assign st2_img_src = product.images[1] | image_url: width: 800
+  elsif product.images[0]
+    assign st2_img_src = product.images[0] | image_url: width: 800
+  endif
+
+  assign st3_img_src = nil
+  if section.settings.st3_image != blank
+    assign st3_img_src = section.settings.st3_image | image_url: width: 800
+  elsif product.images[2]
+    assign st3_img_src = product.images[2] | image_url: width: 800
+  elsif product.images[0]
+    assign st3_img_src = product.images[0] | image_url: width: 800
+  endif
+-%}
+
+<section class="ps-st page-width" aria-label="Découverte PurrStream">
+
+  <div class="ps-st__block ps-st__block--normal">
+    <div class="ps-st__media ps-rv-left">
+      {%- if st1_img_src -%}
+      <img src="{{ st1_img_src }}" alt="{{ section.settings.st1_heading | default: 'PurrStream' | escape }}" class="ps-st__img" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div class="ps-st__content ps-rv-right">
+      <span class="ps-st__num">{{ section.settings.st1_num | default: '01' }}</span>
+      <h2 class="ps-st__heading">{{ section.settings.st1_heading | default: "L'eau courante, une question de survie" }}</h2>
+      {%- if section.settings.st1_body1 != blank -%}
+      <p class="ps-st__body">{{ section.settings.st1_body1 }}</p>
+      {%- else -%}
+      <p class="ps-st__body">Le chat descend du désert. Pendant des millénaires, son instinct l&rsquo;a conditionné à éviter l&rsquo;eau stagnante — seule garantie d&rsquo;une source saine dans la nature. Un bol immobile active au contraire son signal d&rsquo;alerte.</p>
+      {%- endif -%}
+      {%- if section.settings.st1_body2 != blank -%}
+      <p class="ps-st__body">{{ section.settings.st1_body2 }}</p>
+      {%- else -%}
+      <p class="ps-st__body">La fontaine PurrStream reproduit ce flux naturel. Résultat mesuré&nbsp;: votre chat boit 2 à 3&nbsp;fois plus, spontanément, chaque jour.</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="ps-st__block ps-st__block--reverse">
+    <div class="ps-st__media ps-rv-right">
+      {%- if st2_img_src -%}
+      <img src="{{ st2_img_src }}" alt="{{ section.settings.st2_heading | default: 'Filtration PurrStream' | escape }}" class="ps-st__img" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div class="ps-st__content ps-rv-left">
+      <span class="ps-st__num">{{ section.settings.st2_num | default: '02' }}</span>
+      <h2 class="ps-st__heading">{{ section.settings.st2_heading | default: "Une eau pure à chaque gorgée" }}</h2>
+      {%- if section.settings.st2_body1 != blank -%}
+      <p class="ps-st__body">{{ section.settings.st2_body1 }}</p>
+      {%- else -%}
+      <p class="ps-st__body">Triple filtration&nbsp;: mousse mécanique pour les poils et débris, charbon actif pour le chlore et les odeurs, résine échangeuse d&rsquo;ions pour adoucir l&rsquo;eau calcaire. L&rsquo;eau de votre chat est aussi propre que de l&rsquo;eau filtrée en bouteille.</p>
+      {%- endif -%}
+      {%- if section.settings.st2_body2 != blank -%}
+      <p class="ps-st__body">{{ section.settings.st2_body2 }}</p>
+      {%- else -%}
+      <p class="ps-st__body">L&rsquo;acier inoxydable 304 — sans BPA, sans plastique — ne communique aucun goût et ne bactérie pas.</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="ps-st__block ps-st__block--normal">
+    <div class="ps-st__media ps-rv-left">
+      {%- if st3_img_src -%}
+      <img src="{{ st3_img_src }}" alt="{{ section.settings.st3_heading | default: 'Sans fil PurrStream' | escape }}" class="ps-st__img" loading="lazy">
+      {%- endif -%}
+    </div>
+    <div class="ps-st__content ps-rv-right">
+      <span class="ps-st__num">{{ section.settings.st3_num | default: '03' }}</span>
+      <h2 class="ps-st__heading">{{ section.settings.st3_heading | default: "Libérez-vous des câbles" }}</h2>
+      {%- if section.settings.st3_body1 != blank -%}
+      <p class="ps-st__body">{{ section.settings.st3_body1 }}</p>
+      {%- else -%}
+      <p class="ps-st__body">30&nbsp;jours d&rsquo;autonomie sur une seule charge USB-C. Placez la fontaine là où votre chat préfère boire — pas là où se trouve la prise. Silencieuse à moins de 30&nbsp;dB, même la nuit.</p>
+      {%- endif -%}
+      {%- if section.settings.st3_body2 != blank -%}
+      <p class="ps-st__body">{{ section.settings.st3_body2 }}</p>
+      {%- else -%}
+      <p class="ps-st__body">Conçue pour durer des années. Garantie 2&nbsp;ans.</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+</section>
+
+<script>
+(function () {
+
+  /* ── Data ── */
+  var variantsEl = document.getElementById('psPdVariantData');
+  var imagesEl   = document.getElementById('psPdImageData');
+  if (!variantsEl || !imagesEl) return;
+
+  var variants   = JSON.parse(variantsEl.textContent);
+  var images     = JSON.parse(imagesEl.textContent);
+  var selectedOpts = {};
+  var currentImgIdx = 0;
+
+  /* ── Gallery ── */
+  var mainImg    = document.getElementById('psPdMainImg');
+  var thumbsWrap = document.getElementById('psPdThumbs');
+
+  function setGalleryByIdx(idx) {
+    if (!images[idx] || !mainImg) return;
+    if (idx === currentImgIdx) return;
+    currentImgIdx = idx;
+    mainImg.style.opacity = '0';
+    setTimeout(function () {
+      mainImg.src = images[idx].src;
+      mainImg.alt = images[idx].alt;
+      mainImg.style.opacity = '1';
+    }, 220);
+    if (thumbsWrap) {
+      thumbsWrap.querySelectorAll('.ps-pd__thumb').forEach(function (t, i) {
+        t.classList.toggle('ps-pd__thumb--active', i === idx);
+      });
+    }
+  }
+
+  function setGalleryById(imageId) {
+    var idx = images.findIndex(function (img) { return img.id === imageId; });
+    if (idx >= 0) setGalleryByIdx(idx);
+  }
+
+  if (thumbsWrap) {
+    thumbsWrap.addEventListener('click', function (e) {
+      var thumb = e.target.closest('.ps-pd__thumb');
+      if (!thumb) return;
+      setGalleryByIdx(parseInt(thumb.dataset.idx, 10));
+    });
+  }
+
+  /* ── Price formatting ── */
+  function formatMoney(cents) {
+    return (cents / 100).toFixed(2).replace(/\.(\d)$/, '.$10').replace('.', ',') + ' €';
+  }
+
+  function updatePrice(variant) {
+    var wrap = document.getElementById('psPdPrice');
+    if (!wrap) return;
+    wrap.style.opacity = '0';
+    setTimeout(function () {
+      if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+        var pct = Math.round((variant.compare_at_price - variant.price) * 100 / variant.compare_at_price);
+        wrap.innerHTML =
+          '<span class="ps-pd__price-compare">' + formatMoney(variant.compare_at_price) + '</span>' +
+          '<span class="ps-pd__price-current ps-pd__price-current--sale">' + formatMoney(variant.price) + '</span>' +
+          '<span class="ps-pd__promo-badge">-' + pct + '%</span>';
+      } else {
+        wrap.innerHTML = '<span class="ps-pd__price-current">' + formatMoney(variant.price) + '</span>';
+      }
+      wrap.style.opacity = '1';
+    }, 150);
+  }
+
+  /* ── Find matching variant ── */
+  function findVariant() {
+    return variants.find(function (v) {
+      return Object.keys(selectedOpts).every(function (k) {
+        return v.options[parseInt(k, 10)] === selectedOpts[k];
+      });
+    });
+  }
+
+  /* ── Apply variant ── */
+  function applyVariant(variant) {
+    if (!variant) return;
+    var inp = document.getElementById('psPdVariantId');
+    if (inp) inp.value = variant.id;
+    updatePrice(variant);
+    if (variant.image_id) setGalleryById(variant.image_id);
+    var btn   = document.getElementById('psPdAtcBtn');
+    var label = document.getElementById('psPdAtcLabel');
+    if (btn && label) {
+      btn.disabled = !variant.available;
+      btn.classList.toggle('ps-pd__atc-btn--sold-out', !variant.available);
+      label.textContent = variant.available ? 'Ajouter au panier' : 'Rupture de stock';
+    }
+  }
+
+  /* ── Variant option buttons ── */
+  document.querySelectorAll('.ps-pd__opt-btn').forEach(function (btn) {
+    if (btn.classList.contains('ps-pd__opt-btn--active')) {
+      selectedOpts[btn.dataset.optIndex] = btn.dataset.value;
+    }
+    btn.addEventListener('click', function () {
+      var optIdx = this.dataset.optIndex;
+      var val    = this.dataset.value;
+      selectedOpts[optIdx] = val;
+      document.querySelectorAll('.ps-pd__opt-btn[data-opt-index="' + optIdx + '"]').forEach(function (b) {
+        b.classList.toggle('ps-pd__opt-btn--active', b.dataset.value === val);
+      });
+      var lbl = document.getElementById('psPdOptVal' + optIdx);
+      if (lbl) lbl.textContent = val;
+      applyVariant(findVariant());
+    });
+  });
+
+  /* ── Quantity controls ── */
+  var qtyInput = document.getElementById('psPdQtyInput');
+  var qtyPlus  = document.getElementById('psPdQtyPlus');
+  var qtyMinus = document.getElementById('psPdQtyMinus');
+  if (qtyPlus && qtyInput)  qtyPlus.addEventListener('click',  function () { qtyInput.value = Math.min(99, +qtyInput.value + 1); });
+  if (qtyMinus && qtyInput) qtyMinus.addEventListener('click', function () { qtyInput.value = Math.max(1,  +qtyInput.value - 1); });
+
+  /* ── ATC button: shake + checkmark ── */
+  var atcBtn   = document.getElementById('psPdAtcBtn');
+  var atcCheck = document.getElementById('psPdAtcCheck');
+  var atcLabel = document.getElementById('psPdAtcLabel');
+  if (atcBtn) {
+    atcBtn.addEventListener('click', function () {
+      if (atcBtn.disabled) return;
+      atcBtn.classList.add('ps-pd__atc-btn--shake');
+      setTimeout(function () {
+        atcBtn.classList.remove('ps-pd__atc-btn--shake');
+        if (atcCheck) atcCheck.classList.add('ps-pd__atc-check--show');
+        if (atcLabel) atcLabel.style.opacity = '0';
+        setTimeout(function () {
+          if (atcCheck) atcCheck.classList.remove('ps-pd__atc-check--show');
+          if (atcLabel) atcLabel.style.opacity = '1';
+        }, 1800);
+      }, 500);
+    });
+  }
+
+  /* ── Scroll animations for storytelling ── */
+  (function initRv() {
+    var rvEls = document.querySelectorAll('.ps-rv-left, .ps-rv-right, .ps-rv-up');
+    if (!rvEls.length) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ps-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    rvEls.forEach(function (el) { obs.observe(el); });
+  })();
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Produit premium",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Storytelling — Bloc 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "st1_image",
+      "label": "Image du bloc 1"
+    },
+    {
+      "type": "text",
+      "id": "st1_num",
+      "label": "Numéro",
+      "default": "01"
+    },
+    {
+      "type": "text",
+      "id": "st1_heading",
+      "label": "Titre",
+      "default": "L'eau courante, une question de survie"
+    },
+    {
+      "type": "textarea",
+      "id": "st1_body1",
+      "label": "Paragraphe 1",
+      "default": "Le chat descend du désert. Pendant des millénaires, son instinct l'a conditionné à éviter l'eau stagnante — seule garantie d'une source saine dans la nature."
+    },
+    {
+      "type": "textarea",
+      "id": "st1_body2",
+      "label": "Paragraphe 2",
+      "default": "La fontaine PurrStream reproduit ce flux naturel. Résultat mesuré : votre chat boit 2 à 3 fois plus, spontanément, chaque jour."
+    },
+    {
+      "type": "header",
+      "content": "Storytelling — Bloc 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "st2_image",
+      "label": "Image du bloc 2"
+    },
+    {
+      "type": "text",
+      "id": "st2_num",
+      "label": "Numéro",
+      "default": "02"
+    },
+    {
+      "type": "text",
+      "id": "st2_heading",
+      "label": "Titre",
+      "default": "Une eau pure à chaque gorgée"
+    },
+    {
+      "type": "textarea",
+      "id": "st2_body1",
+      "label": "Paragraphe 1",
+      "default": "Triple filtration : mousse mécanique, charbon actif, résine échangeuse d'ions. L'eau de votre chat est aussi propre que de l'eau filtrée en bouteille."
+    },
+    {
+      "type": "textarea",
+      "id": "st2_body2",
+      "label": "Paragraphe 2",
+      "default": "L'acier inoxydable 304 — sans BPA, sans plastique — ne communique aucun goût et ne favorise pas les bactéries."
+    },
+    {
+      "type": "header",
+      "content": "Storytelling — Bloc 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "st3_image",
+      "label": "Image du bloc 3"
+    },
+    {
+      "type": "text",
+      "id": "st3_num",
+      "label": "Numéro",
+      "default": "03"
+    },
+    {
+      "type": "text",
+      "id": "st3_heading",
+      "label": "Titre",
+      "default": "Libérez-vous des câbles"
+    },
+    {
+      "type": "textarea",
+      "id": "st3_body1",
+      "label": "Paragraphe 1",
+      "default": "30 jours d'autonomie sur une seule charge USB-C. Placez la fontaine là où votre chat préfère boire. Silencieuse à moins de 30 dB, même la nuit."
+    },
+    {
+      "type": "textarea",
+      "id": "st3_body2",
+      "label": "Paragraphe 2",
+      "default": "Conçue pour durer des années. Garantie 2 ans."
+    }
+  ],
+  "presets": [{ "name": "Produit premium" }]
+}
+{% endschema %}

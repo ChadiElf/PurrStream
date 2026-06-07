@@ -1,0 +1,258 @@
+<section class="ps-nh ps-nh--hero">
+  <div class="ps-nh__hero-inner page-width">
+    <div class="ps-nh__hero-text">
+      <span class="ps-nh__eyebrow">Notre histoire</span>
+      <h1 class="ps-nh__title">Née de l&rsquo;amour pour nos chats</h1>
+      <p class="ps-nh__intro">PurrStream est née d&rsquo;un constat simple&nbsp;: nos chats ne boivent pas assez. Après deux ans de recherche, nous avons créé la fontaine que nous aurions voulu avoir.</p>
+    </div>
+    <div class="ps-nh__hero-img-wrap">
+      {%- if section.settings.hero_image -%}
+        <img
+          src="{{ section.settings.hero_image | image_url: width: 900 }}"
+          alt="PurrStream — Notre histoire"
+          class="ps-nh__hero-img"
+          loading="eager"
+        >
+      {%- else -%}
+        <div class="ps-nh__hero-img-placeholder"></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="ps-nh ps-nh--stats">
+  <div class="ps-nh__inner page-width">
+    <div class="ps-nh__stat-grid">
+      <div class="ps-nh__stat">
+        <span class="ps-nh__stat-num">80&nbsp;%</span>
+        <p class="ps-nh__stat-label">des chats souffrent de déshydratation chronique</p>
+      </div>
+      <div class="ps-nh__stat">
+        <span class="ps-nh__stat-num">2&times;</span>
+        <p class="ps-nh__stat-label">plus d&rsquo;eau bue grâce au flux en mouvement</p>
+      </div>
+      <div class="ps-nh__stat">
+        <span class="ps-nh__stat-num">3</span>
+        <p class="ps-nh__stat-label">étapes de filtration pour une eau parfaitement pure</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-nh ps-nh--story">
+  <div class="ps-nh__inner page-width">
+    <div class="ps-nh__story-grid">
+      <div class="ps-nh__story-text">
+        <h2 class="ps-nh__story-title">Pourquoi PurrStream&nbsp;?</h2>
+        <p class="ps-nh__story-body">{{ section.settings.story_body_1 }}</p>
+        <p class="ps-nh__story-body">{{ section.settings.story_body_2 }}</p>
+      </div>
+      <div class="ps-nh__values">
+        <div class="ps-nh__value">
+          <span class="ps-nh__value-icon" aria-hidden="true">🐱</span>
+          <div>
+            <strong class="ps-nh__value-title">Santé avant tout</strong>
+            <p class="ps-nh__value-body">Chaque décision est prise en pensant à la santé de votre chat, pas à l&rsquo;esthétique.</p>
+          </div>
+        </div>
+        <div class="ps-nh__value">
+          <span class="ps-nh__value-icon" aria-hidden="true">🔬</span>
+          <div>
+            <strong class="ps-nh__value-title">Recherche &amp; Innovation</strong>
+            <p class="ps-nh__value-body">Nos filtres triple couche sont développés avec des vétérinaires indépendants.</p>
+          </div>
+        </div>
+        <div class="ps-nh__value">
+          <span class="ps-nh__value-icon" aria-hidden="true">🌿</span>
+          <div>
+            <strong class="ps-nh__value-title">Matériaux durables</strong>
+            <p class="ps-nh__value-body">Acier inoxydable 304, sans BPA, pensé pour durer des années.</p>
+          </div>
+        </div>
+        <div class="ps-nh__value">
+          <span class="ps-nh__value-icon" aria-hidden="true">🇫🇷</span>
+          <div>
+            <strong class="ps-nh__value-title">Conçu en France</strong>
+            <p class="ps-nh__value-body">Toute la conception et le service client sont basés à Paris.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ps-nh ps-nh--cta">
+  <div class="ps-nh__inner page-width">
+    <div class="ps-nh__cta-box">
+      <h2 class="ps-nh__cta-title">Rejoignez la famille PurrStream</h2>
+      <p class="ps-nh__cta-sub">Plus de 1&nbsp;457 propriétaires ont déjà offert une meilleure hydratation à leur chat.</p>
+      <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="ps-nh__cta-btn">
+        {{ section.settings.cta_label | default: 'Découvrir nos fontaines' }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.ps-nh { padding: 80px 0; }
+.ps-nh--hero { background: #F8F6F2; padding: 100px 0; }
+.ps-nh__hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.ps-nh__eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #3B82F6;
+  margin-bottom: 16px;
+}
+.ps-nh__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: #1B3A5C;
+  line-height: 1.1;
+  margin: 0 0 24px;
+}
+.ps-nh__intro {
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: #4a5568;
+  margin: 0;
+  max-width: 480px;
+}
+.ps-nh__hero-img-wrap { border-radius: 16px; overflow: hidden; }
+.ps-nh__hero-img { width: 100%; height: auto; display: block; }
+.ps-nh__hero-img-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: #e5e7eb;
+  border-radius: 16px;
+}
+
+.ps-nh--stats { background: #1B3A5C; padding: 60px 0; }
+.ps-nh__stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+.ps-nh__stat-num {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.ps-nh__stat-label {
+  font-size: 0.9375rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 180px;
+  margin-inline: auto;
+}
+
+.ps-nh--story { background: #fff; }
+.ps-nh__story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+.ps-nh__story-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #1B3A5C;
+  margin: 0 0 28px;
+}
+.ps-nh__story-body {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #4a5568;
+  margin: 0 0 18px;
+}
+.ps-nh__values { display: flex; flex-direction: column; gap: 28px; }
+.ps-nh__value { display: flex; gap: 18px; align-items: flex-start; }
+.ps-nh__value-icon { font-size: 1.75rem; flex-shrink: 0; line-height: 1; }
+.ps-nh__value-title { display: block; font-size: 1rem; font-weight: 700; color: #1B3A5C; margin-bottom: 4px; }
+.ps-nh__value-body { font-size: 0.9375rem; color: #4a5568; line-height: 1.6; margin: 0; }
+
+.ps-nh--cta { background: #F0F7FF; text-align: center; padding: 80px 0; }
+.ps-nh__cta-box { max-width: 600px; margin: 0 auto; }
+.ps-nh__cta-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: #1B3A5C;
+  margin: 0 0 16px;
+}
+.ps-nh__cta-sub { font-size: 1.0625rem; color: #4a5568; margin: 0 0 36px; line-height: 1.6; }
+.ps-nh__cta-btn {
+  display: inline-block;
+  background: #1B3A5C;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 18px 44px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 24px rgba(27,58,92,0.22);
+}
+.ps-nh__cta-btn:hover { background: #0F2238; transform: translateY(-2px); }
+
+@media (max-width: 989px) {
+  .ps-nh--hero { padding: 64px 0; }
+  .ps-nh__hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .ps-nh__hero-text { order: 1; }
+  .ps-nh__hero-img-wrap { order: 0; }
+  .ps-nh__stat-grid { grid-template-columns: 1fr; gap: 32px; }
+  .ps-nh__story-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Notre histoire",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Image hero"
+    },
+    {
+      "type": "textarea",
+      "id": "story_body_1",
+      "label": "Histoire — paragraphe 1",
+      "default": "Tout a commencé avec Mochi, notre premier chat. Comme beaucoup, il refusait de boire à son bol. Des visites chez le vétérinaire, des analyses, une réponse simple : déshydratation. Nous avons cherché la fontaine parfaite — silencieuse, facile à nettoyer, vraiment filtrante — et nous ne l'avons pas trouvée."
+    },
+    {
+      "type": "textarea",
+      "id": "story_body_2",
+      "label": "Histoire — paragraphe 2",
+      "default": "Alors nous l'avons créée. Deux ans de R&D, des dizaines de prototypes, des tests avec des vétérinaires. Le résultat : PurrStream. Une fontaine que nos chats adorent, que nous sommes fiers de recommander, et que nous utilisons nous-mêmes chaque jour."
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Lien du bouton CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texte du bouton CTA",
+      "default": "Découvrir nos fontaines"
+    }
+  ],
+  "presets": [{ "name": "Notre histoire" }]
+}
+{% endschema %}

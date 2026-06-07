@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "notre_histoire_main": {
+      "type": "ps-notre-histoire",
+      "settings": {}
+    }
+  },
+  "order": ["notre_histoire_main"]
+}

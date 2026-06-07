@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "faq_main": {
+      "type": "ps-faq",
+      "settings": {}
+    }
+  },
+  "order": ["faq_main"]
+}

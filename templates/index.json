@@ -16,7 +16,7 @@
           "type": "text",
           "name": "t:names.heading",
           "settings": {
-            "text": "<p>La fontaine que votre chat mérite</p>",
+            "text": "<p>Fontaine à eau pour chat — L'hydratation naturelle au quotidien</p>",
             "width": "fill",
             "max_width": "medium",
             "alignment": "center",
@@ -42,7 +42,7 @@
           "type": "text",
           "name": "Sous-titre",
           "settings": {
-            "text": "<p>Eau fraîche, filtrée et circulante — pour le bonheur et la santé de votre chat.</p>",
+            "text": "<p>80% des chats souffrent de déshydratation chronique. La fontaine PurrStream reproduit l'eau courante pour que votre chat boive naturellement, chaque jour.</p>",
             "width": "fill",
             "max_width": "medium",
             "alignment": "center",
@@ -115,6 +115,11 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
+    },
+    "ps_problem_section": {
+      "type": "ps-problem",
+      "name": "Le problème",
+      "settings": {}
     },
     "reassurance_bar": {
       "type": "section",
@@ -393,7 +398,7 @@
         "header_pourquoi": {
           "type": "text",
           "settings": {
-            "text": "<h2>Pourquoi PurrStream ?</h2>",
+            "text": "<h2>Pourquoi votre chat a besoin d'une fontaine à eau</h2>",
             "width": "fill",
             "max_width": "normal",
             "alignment": "center",
@@ -927,17 +932,6 @@
         "padding-block-end": 80
       }
     },
-    "hero_product": {
-      "type": "custom-liquid",
-      "name": "Hero Produit",
-      "settings": {
-        "custom_liquid": "{%- assign hp = nil -%}{%- for p in collections.all.products -%}{%- assign pt = p.title | downcase -%}{%- if pt contains 'rechargeable' or pt contains '2.2' -%}{%- assign hp = p -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- if hp == nil -%}{%- for p in collections.all.products -%}{%- assign pt = p.title | downcase -%}{%- if pt contains 'sans fil' -%}{%- assign hp = p -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- if hp == nil -%}{%- assign hp = collections.all.products.first -%}{%- endif -%}<section class='ps-hp'><div class='ps-hp__inner'><div class='ps-hp__media-col'><div class='ps-hp__main-wrap'>{%- if hp and hp.featured_image -%}<img id='ps-hp-main-img' src='{{ hp.featured_image | image_url: width: 1600 }}' alt='Fontaine PurrStream Sans Fil Rechargeable 2.2L' class='ps-hp__img' loading='eager'>{%- else -%}<div class='ps-hp__placeholder'></div>{%- endif -%}</div>{%- if hp and hp.images.size > 1 -%}<div class='ps-hp__thumbs'>{%- for img in hp.images limit: 4 -%}<button class='ps-hp__thumb{%- if forloop.first %} ps-hp__thumb--active{%- endif -%}' data-src='{{ img | image_url: width: 1600 }}' aria-label='Vue {{ forloop.index }}'><img src='{{ img | image_url: width: 200 }}' alt='' loading='lazy'></button>{%- endfor -%}</div>{%- endif -%}</div><div class='ps-hp__content'><span class='ps-hp__badge'>Bestseller</span><h2 class='ps-hp__title'>Fontaine &agrave; eau PurrStream &mdash; Sans Fil Rechargeable 2.2L</h2><p class='ps-hp__sub'>Eau fra&icirc;che et filtr&eacute;e, en continu. Pour un chat qui boit mieux, chaque jour.</p><ul class='ps-hp__feats'><li>&mdash;&nbsp; Acier inoxydable 304, sans BPA</li><li>&mdash;&nbsp; Triple filtration au charbon actif</li><li>&mdash;&nbsp; 100% sans fil, batterie longue dur&eacute;e</li><li>&mdash;&nbsp; Ultra-silencieuse, moins de 30dB</li></ul><p class='ps-hp__price'>&Agrave; partir de <strong>59,99&euro;</strong></p>{%- if hp -%}<a href='{{ hp.url }}' class='ps-hp__cta'>Choisir ma fontaine</a>{%- else -%}<a href='/collections/all' class='ps-hp__cta'>Choisir ma fontaine</a>{%- endif -%}<p class='ps-hp__proof'>&#11088; 4.8/5 &middot; Plus de 1&nbsp;457 clients satisfaits</p><a href='/collections/all' class='ps-hp__sec'>Voir tous nos produits &rarr;</a></div></div></section><script>(function(){var thumbs=document.querySelectorAll('.ps-hp__thumb');var main=document.getElementById('ps-hp-main-img');if(!main)return;thumbs.forEach(function(t){t.addEventListener('click',function(){main.src=this.dataset.src;thumbs.forEach(function(x){x.classList.remove('ps-hp__thumb--active');});this.classList.add('ps-hp__thumb--active');});});})();</script>",
-        "color_scheme": "scheme-1",
-        "section_width": "full-width",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
-    },
     "article_cards_section": {
       "type": "ps-article-cards",
       "name": "Articles conseils",
@@ -947,14 +941,20 @@
       "type": "ps-testi-manual",
       "name": "Témoignages",
       "settings": {}
+    },
+    "ps_sticky_section": {
+      "type": "ps-sticky-scroll",
+      "name": "Scroll immersif",
+      "settings": {}
     }
   },
   "order": [
     "hero_jVaWmY",
     "reassurance_bar",
+    "ps_sticky_section",
+    "ps_problem_section",
+    "pourquoi_section",
     "testi_manual_section",
-    "hero_product",
-    "article_cards_section",
-    "pourquoi_section"
+    "article_cards_section"
   ]
 }

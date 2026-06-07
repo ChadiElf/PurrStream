@@ -1,0 +1,179 @@
+{%- liquid
+  assign ps_f1 = nil
+  assign ps_f2 = nil
+  assign ps_fi = nil
+
+  for p in collection.products
+    assign pt = p.title | downcase
+    if pt contains '2.2' or pt contains 'rechargeable' or pt contains 'noire'
+      assign ps_f1 = p
+    elsif pt contains 'inox' or pt contains '3' or pt contains 'acier'
+      assign ps_f2 = p
+    elsif pt contains 'filtre'
+      assign ps_fi = p
+    endif
+  endfor
+
+  if ps_f1 == nil and ps_f2 == nil and ps_fi == nil
+    assign ps_f1 = collection.products[0]
+    assign ps_f2 = collection.products[1]
+    assign ps_fi = collection.products[2]
+  endif
+
+  assign ch = collection.handle | downcase
+  assign show_fontaines = true
+  assign show_filtres = true
+  if ch contains 'filtre'
+    assign show_fontaines = false
+  elsif ch contains 'fontaine'
+    assign show_filtres = false
+  endif
+-%}
+
+<!-- ═══════════════ SECTION 1 : NOS FONTAINES ═══════════════ -->
+{%- if show_fontaines -%}
+<section class="ps-cl" aria-label="Nos fontaines à eau pour chat">
+  <div class="ps-cl__inner page-width">
+
+    <header class="ps-cl__hd ps-rv-up">
+      <h2 class="ps-cl__title">Nos Fontaines à Eau</h2>
+      <p class="ps-cl__sub">Choisissez la fontaine adaptée à votre chat</p>
+    </header>
+
+    <div class="ps-cl__fountain-grid">
+
+      {%- if ps_f1 -%}
+      <article class="ps-cl__card ps-cl__card--fountain ps-rv-left" aria-label="{{ ps_f1.title | escape }}">
+        <a href="{{ ps_f1.url }}" class="ps-cl__card-link" tabindex="-1" aria-hidden="true">
+          {%- if ps_f1.featured_image -%}
+          <div class="ps-cl__card-img-wrap">
+            <img
+              src="{{ ps_f1.featured_image | image_url: width: 900 }}"
+              alt="{{ ps_f1.featured_image.alt | default: ps_f1.title | escape }}"
+              class="ps-cl__card-img"
+              loading="lazy"
+            >
+          </div>
+          {%- endif -%}
+        </a>
+        <div class="ps-cl__card-body">
+          <span class="ps-cl__card-label">Idéale 1–2 chats</span>
+          <h3 class="ps-cl__card-name">{{ ps_f1.title }}</h3>
+          <p class="ps-cl__card-price">
+            {%- if ps_f1.compare_at_price > ps_f1.price -%}
+              <span class="ps-cl__price-compare">{{ ps_f1.compare_at_price | money }}</span>
+            {%- endif -%}
+            <span class="ps-cl__price-current">{{ ps_f1.price | money }}</span>
+          </p>
+          <a href="{{ ps_f1.url }}" class="ps-cl__card-btn">Découvrir</a>
+        </div>
+      </article>
+      {%- endif -%}
+
+      {%- if ps_f2 -%}
+      <article class="ps-cl__card ps-cl__card--fountain ps-rv-right" aria-label="{{ ps_f2.title | escape }}">
+        <a href="{{ ps_f2.url }}" class="ps-cl__card-link" tabindex="-1" aria-hidden="true">
+          {%- if ps_f2.featured_image -%}
+          <div class="ps-cl__card-img-wrap">
+            <img
+              src="{{ ps_f2.featured_image | image_url: width: 900 }}"
+              alt="{{ ps_f2.featured_image.alt | default: ps_f2.title | escape }}"
+              class="ps-cl__card-img"
+              loading="lazy"
+            >
+          </div>
+          {%- endif -%}
+        </a>
+        <div class="ps-cl__card-body">
+          <span class="ps-cl__card-label">Foyer multi-chats</span>
+          <h3 class="ps-cl__card-name">{{ ps_f2.title }}</h3>
+          <p class="ps-cl__card-price">
+            {%- if ps_f2.compare_at_price > ps_f2.price -%}
+              <span class="ps-cl__price-compare">{{ ps_f2.compare_at_price | money }}</span>
+            {%- endif -%}
+            <span class="ps-cl__price-current">{{ ps_f2.price | money }}</span>
+          </p>
+          <a href="{{ ps_f2.url }}" class="ps-cl__card-btn">Découvrir</a>
+        </div>
+      </article>
+      {%- endif -%}
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SÉPARATEUR + BADGE PROMO ═══════════════ -->
+<div class="ps-cl__sep page-width">
+  <div class="ps-cl__sep-line"></div>
+  <span class="ps-cl__promo-badge ps-rv-up">
+    🎁 Économisez 15% avec le code <strong>BIENVENUE15</strong>
+  </span>
+  <div class="ps-cl__sep-line"></div>
+</div>
+
+<!-- ═══════════════ SECTION 2 : FILTRES ═══════════════ -->
+<section class="ps-cl ps-cl--filters" aria-label="Filtres de remplacement">
+  <div class="ps-cl__inner page-width">
+
+    <header class="ps-cl__hd ps-rv-up">
+      <h2 class="ps-cl__title">Filtres de Remplacement</h2>
+      <p class="ps-cl__sub">À renouveler toutes les 4 semaines pour une eau toujours purifiée</p>
+    </header>
+
+    <div class="ps-cl__filter-grid">
+
+      {%- if ps_fi -%}
+      <article class="ps-cl__card ps-cl__card--filter ps-rv-up" aria-label="{{ ps_fi.title | escape }}">
+        <a href="{{ ps_fi.url }}" class="ps-cl__card-link" tabindex="-1" aria-hidden="true">
+          {%- if ps_fi.featured_image -%}
+          <div class="ps-cl__card-img-wrap">
+            <img
+              src="{{ ps_fi.featured_image | image_url: width: 700 }}"
+              alt="{{ ps_fi.featured_image.alt | default: ps_fi.title | escape }}"
+              class="ps-cl__card-img"
+              loading="lazy"
+            >
+          </div>
+          {%- endif -%}
+        </a>
+        <div class="ps-cl__card-body">
+          <span class="ps-cl__card-label">Charbon actif triple filtration</span>
+          <h3 class="ps-cl__card-name">{{ ps_fi.title }}</h3>
+          <p class="ps-cl__card-price">
+            {%- if ps_fi.compare_at_price > ps_fi.price -%}
+              <span class="ps-cl__price-compare">{{ ps_fi.compare_at_price | money }}</span>
+            {%- endif -%}
+            <span class="ps-cl__price-current">{{ ps_fi.price | money }}</span>
+          </p>
+          <a href="{{ ps_fi.url }}" class="ps-cl__card-btn ps-cl__card-btn--outline">Découvrir</a>
+        </div>
+      </article>
+      {%- endif -%}
+
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var rvEls = document.querySelectorAll('.ps-cl .ps-rv-left, .ps-cl .ps-rv-right, .ps-cl .ps-rv-up, .ps-cl__sep .ps-rv-up');
+  if (!rvEls.length) return;
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('ps-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.18 });
+  rvEls.forEach(function (el) { obs.observe(el); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Catalogue custom",
+  "settings": [],
+  "presets": [{ "name": "Catalogue custom" }]
+}
+{% endschema %}

@@ -182,7 +182,7 @@
             "links_fontaines": {
               "type": "custom-liquid",
               "settings": {
-                "custom_liquid": "<ul class='ps-fnav-list'><li><a href='/collections/all'>Nos Fontaines</a></li><li><a href='/collections/filtres'>Filtres</a></li><li><a href='/collections/all'>Pack Complet</a></li></ul>"
+                "custom_liquid": "<ul class='ps-fnav-list'><li><a href='/collections/nos-fontaines'>Nos Fontaines</a></li><li><a href='/collections/nos-filtres'>Filtres</a></li></ul>"
               },
               "blocks": {}
             }

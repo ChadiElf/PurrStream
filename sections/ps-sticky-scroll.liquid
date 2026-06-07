@@ -1,0 +1,191 @@
+{%- liquid
+  assign ps_ss_prod = nil
+  for p in collections.all.products
+    assign pt = p.title | downcase
+    if pt contains 'rechargeable' or pt contains '2.2'
+      assign ps_ss_prod = p
+      break
+    endif
+  endfor
+  if ps_ss_prod == nil
+    assign ps_ss_prod = collections.all.products.first
+  endif
+-%}
+
+{%- if ps_ss_prod -%}
+
+{%- assign img0 = ps_ss_prod.images[0] -%}
+{%- assign img1 = ps_ss_prod.images[1] -%}
+{%- assign img2 = ps_ss_prod.images[2] -%}
+{%- assign img3 = ps_ss_prod.images[3] -%}
+{%- unless img1 -%}{%- assign img1 = img0 -%}{%- endunless -%}
+{%- unless img2 -%}{%- assign img2 = img0 -%}{%- endunless -%}
+{%- unless img3 -%}{%- assign img3 = img0 -%}{%- endunless -%}
+
+<section class="ps-ss" aria-label="Les avantages PurrStream">
+
+  <div class="ps-ss__sticky-col" aria-hidden="true">
+    <div class="ps-ss__img-wrap">
+      <img
+        src="{{ img0 | image_url: width: 900 }}"
+        alt="{{ ps_ss_prod.title }}"
+        class="ps-ss__img ps-ss__img--active"
+        id="psSsImg0"
+        loading="eager"
+      >
+      <img
+        src="{{ img1 | image_url: width: 900 }}"
+        alt="{{ ps_ss_prod.title }}"
+        class="ps-ss__img"
+        id="psSsImg1"
+        loading="lazy"
+      >
+      <img
+        src="{{ img2 | image_url: width: 900 }}"
+        alt="{{ ps_ss_prod.title }}"
+        class="ps-ss__img"
+        id="psSsImg2"
+        loading="lazy"
+      >
+      <img
+        src="{{ img3 | image_url: width: 900 }}"
+        alt="{{ ps_ss_prod.title }}"
+        class="ps-ss__img"
+        id="psSsImg3"
+        loading="lazy"
+      >
+    </div>
+  </div>
+
+  <div class="ps-ss__scroll-col">
+
+    <div class="ps-ss__block" data-ps-block="0">
+      <div class="ps-ss__block-inner">
+        <span class="ps-ss__num">01</span>
+        <h2 class="ps-ss__heading">Votre chat boit 2&times; plus</h2>
+        <p class="ps-ss__body">Le chat descend du désert — son instinct l&rsquo;a conditionné à méfier l&rsquo;eau stagnante. L&rsquo;eau en mouvement lui signale une source fraîche et saine. La fontaine PurrStream reproduit ce flux naturel&nbsp;: votre chat boit deux à trois fois plus qu&rsquo;avec un simple bol.</p>
+        <p class="ps-ss__body">Moins de risques urinaires, moins de maladies rénales, un chat plus actif et en meilleure santé sur le long terme.</p>
+        <div class="ps-ss__tags">
+          <span class="ps-ss__tag">Eau courante</span>
+          <span class="ps-ss__tag">Instinct naturel</span>
+          <span class="ps-ss__tag">Recommandé par les vétérinaires</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-ss__block" data-ps-block="1">
+      <div class="ps-ss__block-inner">
+        <span class="ps-ss__num">02</span>
+        <h2 class="ps-ss__heading">Triple filtration au charbon actif</h2>
+        <p class="ps-ss__body">Trois étapes pour une eau irréprochable. La mousse mécanique retient poils et débris. Le charbon actif élimine chlore, odeurs et impuretés. La résine échangeuse d&rsquo;ions adoucit l&rsquo;eau calcaire.</p>
+        <p class="ps-ss__body">Résultat&nbsp;: une eau neutre, sans goût, sans odeur — que même les chats les plus exigeants approuvent sans hésiter.</p>
+        <div class="ps-ss__tags">
+          <span class="ps-ss__tag">Charbon actif</span>
+          <span class="ps-ss__tag">Sans chlore</span>
+          <span class="ps-ss__tag">Eau purifiée</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-ss__block" data-ps-block="2">
+      <div class="ps-ss__block-inner">
+        <span class="ps-ss__num">03</span>
+        <h2 class="ps-ss__heading">30 jours sans recharger</h2>
+        <p class="ps-ss__body">Fini les câbles qui traînent. La batterie longue durée PurrStream tient jusqu&rsquo;à 30 jours sur une seule charge. Placez la fontaine n&rsquo;importe où — derrière le canapé, dans la cuisine, là où votre chat préfère boire.</p>
+        <p class="ps-ss__body">Silencieuse à moins de 30&nbsp;dB. Votre chat ne sera pas perturbé. Vous non plus, la nuit.</p>
+        <div class="ps-ss__tags">
+          <span class="ps-ss__tag">100% sans fil</span>
+          <span class="ps-ss__tag">30 jours d&rsquo;autonomie</span>
+          <span class="ps-ss__tag">&lt; 30 dB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-ss__block ps-ss__block--cta" data-ps-block="3">
+      <div class="ps-ss__block-inner">
+        <span class="ps-ss__num">04</span>
+        <h2 class="ps-ss__heading">Commencez aujourd&rsquo;hui</h2>
+        <p class="ps-ss__body">Acier inoxydable 304, triple filtration, sans fil, ultra-silencieuse&nbsp;— la fontaine PurrStream est conçue pour durer des années et protéger la santé de votre chat.</p>
+        <div class="ps-ss__stars">
+          <span class="ps-ss__stars-icons">★★★★★</span>
+          <span class="ps-ss__stars-label">4,8&nbsp;/&nbsp;5 &middot; 1&nbsp;457 avis vérifiés</span>
+        </div>
+        <div class="ps-ss__price-row">
+          <span class="ps-ss__price" data-price="{{ ps_ss_prod.price }}">{{ ps_ss_prod.price | money }}</span>
+          <span class="ps-ss__price-note">Livraison gratuite &middot; 30 jours satisfait ou remboursé</span>
+        </div>
+        <a href="{{ ps_ss_prod.url }}" class="ps-ss__cta">Choisir ma fontaine</a>
+        <a href="/collections/all" class="ps-ss__sec-link">Voir tous les modèles &rarr;</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  var blocks = document.querySelectorAll('[data-ps-block]');
+  var imgs   = document.querySelectorAll('.ps-ss__img');
+  if (!blocks.length || !imgs.length) return;
+
+  var totalImgs = imgs.length;
+  var current   = 0;
+
+  function setImg(idx) {
+    var target = Math.min(idx, totalImgs - 1);
+    if (target === current) return;
+    current = target;
+    imgs.forEach(function (img, i) {
+      img.classList.toggle('ps-ss__img--active', i === target);
+    });
+  }
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        setImg(parseInt(entry.target.dataset.psBlock, 10));
+      }
+    });
+  }, { threshold: 0.45, rootMargin: '0px 0px -10% 0px' });
+
+  blocks.forEach(function (b) { observer.observe(b); });
+
+  /* Price counter animation */
+  var priceEl  = document.querySelector('.ps-ss__price');
+  var ctaBlock = document.querySelector('[data-ps-block="3"]');
+  if (priceEl && ctaBlock) {
+    var rawCents = parseInt(priceEl.dataset.price || '0', 10);
+    var animated = false;
+    var priceObs = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !animated && rawCents > 0) {
+        animated = true;
+        var start  = Date.now();
+        var dur    = 1500;
+        var target = rawCents / 100;
+        function tick() {
+          var elapsed  = Date.now() - start;
+          var progress = Math.min(elapsed / dur, 1);
+          var ease     = 1 - Math.pow(1 - progress, 3);
+          var val      = target * ease;
+          priceEl.textContent = val.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+          if (progress < 1) { requestAnimationFrame(tick); }
+          else { priceEl.textContent = target.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
+        }
+        requestAnimationFrame(tick);
+        priceObs.disconnect();
+      }
+    }, { threshold: 0.3 });
+    priceObs.observe(ctaBlock);
+  }
+})();
+</script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Scroll immersif",
+  "settings": [],
+  "presets": [{ "name": "Scroll immersif" }]
+}
+{% endschema %}
